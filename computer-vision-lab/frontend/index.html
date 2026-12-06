@@ -1,0 +1,178 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d19">
+  <title>VisionLab — Learning space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/laboratory.css">
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"><span class="wallpaper-glow a"></span><span class="wallpaper-glow b"></span></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◉</div>
+        <div><small>CSST 106 · Learning Space</small><strong>VisionLab</strong></div>
+      </div>
+      <div class="top-actions">
+        <button class="button subtle" id="exportButton" type="button">Export activities</button>
+        <button class="button primary" id="addButton" type="button"><span aria-hidden="true">＋</span> Add activity</button>
+      </div>
+    </header>
+
+    <section class="view active" id="homeView" aria-labelledby="homeTitle">
+      <div class="hero">
+        <div class="welcome">
+          <div class="eyebrow" id="welcomeEyebrow">Welcome back, student</div>
+          <h1 id="homeTitle">Think. Explore.<br><span>See beyond.</span></h1>
+          <p>Your computer vision laboratory space. Learn one experiment at a time.</p>
+          <button class="button primary" type="button" data-go="activitiesView">Explore activities <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="hero-orb" aria-hidden="true"><div class="planet"></div><i class="orbit-dot one"></i><i class="orbit-dot two"></i></div>
+        <div class="hero-notes" aria-hidden="true">
+          <div class="hero-note"><strong>FOCUS</strong>Explore</div>
+          <div class="hero-note"><strong>LEARN</strong>Practice</div>
+          <div class="hero-note"><strong>GROW</strong>Build skills</div>
+        </div>
+      </div>
+
+      <section class="stats" aria-label="Learning summary">
+        <article class="stat"><div class="stat-icon" aria-hidden="true">✦</div><strong id="totalStat">7</strong><span>Lab activities</span></article>
+        <article class="stat"><div class="stat-icon" aria-hidden="true">⌁</div><strong id="configuredStat">7</strong><span>Configured</span></article>
+        <article class="stat"><div class="stat-icon" aria-hidden="true">◈</div><strong id="categoryStat">3</strong><span>Learning areas</span></article>
+        <article class="stat"><div class="stat-icon" aria-hidden="true">✓</div><strong id="progressStat">0%</strong><span>Progress completed</span></article>
+      </section>
+
+      <section class="home-grid">
+        <div class="card">
+          <div class="card-heading"><h2>✦ Your activities</h2><button class="button small subtle" type="button" data-go="activitiesView">View all <span aria-hidden="true">→</span></button></div>
+          <div class="activity-list" id="homeActivities"></div>
+        </div>
+        <aside class="card progress-card">
+          <div class="card-heading"><h2>◌ Learning progress</h2><span class="muted" id="progressCount">0 of 7</span></div>
+          <div class="ring" id="progressRing"><div class="ring-value" id="ringValue">0%<small>completed</small></div></div>
+          <p class="progress-caption">Mark activities complete as you finish them. Your progress is saved in this browser.</p>
+          <div class="bars" aria-hidden="true"><i style="height:35%"></i><i style="height:56%"></i><i style="height:48%"></i><i style="height:78%"></i><i style="height:62%"></i><i style="height:88%"></i><i style="height:72%"></i></div>
+          <div class="bar-labels"><span>Activity overview</span><span>Labs 01–07</span></div>
+        </aside>
+      </section>
+    </section>
+
+    <section class="view" id="activitiesView" aria-labelledby="activitiesTitle">
+      <div class="section-title">
+        <div><div class="eyebrow">Your learning space</div><h1 id="activitiesTitle">Activities</h1><p>Browse your labs, track your progress, and pick up where you left off.</p></div>
+        <button class="button primary" type="button" data-add><span aria-hidden="true">＋</span> Add activity</button>
+      </div>
+      <div class="activity-page">
+        <section class="card">
+          <div class="toolbar">
+            <div class="filters" id="filters" aria-label="Filter activities">
+              <button class="filter active" type="button" data-filter="All">All labs</button>
+              <button class="filter" type="button" data-filter="Image Processing">Image Processing</button>
+              <button class="filter" type="button" data-filter="Features & ML">Features &amp; ML</button>
+              <button class="filter" type="button" data-filter="Deep Learning">Deep Learning</button>
+            </div>
+            <input class="search" id="searchInput" type="search" placeholder="Search activities…" aria-label="Search activities">
+          </div>
+          <div class="activity-list" id="allActivities"></div>
+        </section>
+        <aside class="side-column">
+          <section class="card side-card">
+            <h2>Learning areas</h2><p>Explore a different part of computer vision with each lab.</p>
+            <div class="category-list" id="categoryList"></div>
+          </section>
+          <section class="card side-card">
+            <h2>Keep your momentum</h2><p>Small steps add up. Complete a lab to update your learning progress.</p>
+            <button class="button small" type="button" data-go="homeView" style="margin-top:14px">Back to Home</button>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="profileView" aria-labelledby="profileTitle">
+      <div class="section-title">
+        <div><div class="eyebrow">Your learning space</div><h1 id="profileTitle">Profile</h1><p>Manage your details and see your learning at a glance.</p></div>
+      </div>
+      <div class="profile-grid">
+        <section class="card">
+          <div class="profile-top"><div class="avatar" id="avatar">ST</div><div><h2 id="profileNameHeading">Student</h2><p id="profileEmailHeading">student@example.com</p></div></div>
+          <form class="profile-form" id="profileForm">
+            <div class="field"><label for="profileName">Display name</label><input id="profileName" maxlength="40" value="Student" required></div>
+            <div class="field"><label for="profileEmail">Email</label><input id="profileEmail" type="email" value="student@example.com"></div>
+            <div class="field full"><label for="profileAbout">About me</label><textarea id="profileAbout" maxlength="240" placeholder="Add a short introduction…"></textarea></div>
+            <div class="form-actions"><button class="button primary" type="submit">Save profile</button></div>
+          </form>
+        </section>
+        <aside class="card">
+          <div class="card-heading"><h2>Your learning</h2><span aria-hidden="true">✦</span></div>
+          <p class="muted" style="font-size:12px">A snapshot of your VisionLab journey.</p>
+          <div class="profile-stat-list">
+            <div class="profile-stat"><span>Activities</span><strong id="profileActivities">7</strong></div>
+            <div class="profile-stat"><span>Completed</span><strong id="profileCompleted">0</strong></div>
+            <div class="profile-stat"><span>Learning areas</span><strong id="profileAreas">3</strong></div>
+            <div class="profile-stat"><span>Completion rate</span><strong id="profileRate">0%</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" type="button" data-view="homeView" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Home</span></button>
+    <button type="button" data-view="activitiesView"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">Activities</span></button>
+    <button type="button" data-view="profileView"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Profile</span></button>
+  </nav>
+
+  <dialog id="activityDialog" aria-labelledby="dialogTitle">
+    <form id="activityForm">
+      <div class="modal-head"><strong id="dialogTitle">Add activity</strong><button class="icon-button" id="closeDialog" type="button" aria-label="Close">×</button></div>
+      <div class="modal-body">
+        <input id="activityId" type="hidden">
+        <div class="field"><label for="activityNumber">Lab number</label><input id="activityNumber" type="number" min="1" max="99" required></div>
+        <div class="field"><label for="activityCategory">Category</label><select id="activityCategory"><option>Image Processing</option><option>Features &amp; ML</option><option>Deep Learning</option><option>Other</option></select></div>
+        <div class="field full"><label for="activityTitle">Activity title</label><input id="activityTitle" maxlength="100" required></div>
+        <div class="field"><label for="activityWeek">Week / schedule</label><input id="activityWeek" maxlength="40" placeholder="Week 1–2"></div>
+        <div class="field"><label for="activityUrl">Launch URL (optional)</label><input id="activityUrl" type="url" placeholder="https://…"></div>
+        <div class="field full"><label for="activityDescription">Description</label><textarea id="activityDescription" maxlength="300" placeholder="What will you explore in this activity?"></textarea></div>
+      </div>
+      <div class="modal-foot"><button class="button" id="cancelDialog" type="button">Cancel</button><button class="button primary" type="submit">Save activity</button></div>
+    </form>
+  </dialog>
+  <dialog id="labWorkspaceDialog" class="lab-dialog" aria-labelledby="labWorkspaceTitle">
+    <div class="lab-workspace-shell">
+      <header class="lab-workspace-header">
+        <button class="button small" id="closeLabWorkspace" type="button">← Back To Activities</button>
+        <div class="lab-workspace-heading">
+          <div class="eyebrow" id="labWorkspaceKicker">VisionLab Workspace</div>
+          <h2 id="labWorkspaceTitle">Lab Workspace</h2>
+          <p id="labWorkspacePurpose"></p>
+        </div>
+        <button class="button primary small" id="completeLabButton" type="button">Mark Complete</button>
+      </header>
+      <div class="lab-workspace-body">
+        <aside class="lab-workspace-controls" id="labWorkspaceControls"></aside>
+        <section class="lab-workspace-output" id="labWorkspaceOutput" aria-live="polite"></section>
+      </div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/laboratories/lab1.js"></script>
+  <script src="js/laboratories/lab2.js"></script>
+  <script src="js/laboratories/lab3.js"></script>
+  <script src="js/laboratories/lab4.js"></script>
+  <script src="js/laboratories/lab5.js"></script>
+  <script src="js/laboratories/lab6.js"></script>
+  <script src="js/laboratories/lab7.js"></script>
+  <script src="js/laboratory-manager.js"></script>
+</body>
+</html>
+
